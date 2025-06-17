@@ -1,0 +1,35 @@
+#|============================  SAP Info  ===============================|
+#|-- Code --|---- SEG Address ----|-- Server Name --|---- IP Address ----|
+#|    QSG   |  SGHISAPQSG.SG.LAN  |   fmvsegsap58   |    10.219.240.58   |
+#|    PSG   |  SGHISAPPSG.SG.LAN  |   fmvsegsap64   |    10.219.240.51   |
+#===========|=====================|=================|====================|
+
+#|==========================  User Info  ==============================|
+#|---- User Name ----|------ Password ------|----------- Notes --------|
+#|  xix6cng          |  Welcome2024*        |         QSG              |
+#|  xix6cng          |  Welcome2025*        |         PSG              |
+#|  RFC_KANBAN       |  Login@111           |         QSG              |
+#|  RFC_KANBAN       |  SegKanban@2024      |         PSG              |
+#|  MES_USER         |  Welcome@11          |                          |
+#====================|======================|==========================|
+
+sap-config:
+  debug:
+    host: "10.219.240.58"
+    system: "00"
+    clientName: "011"
+    language: "en"
+    userId: "RFC_KANBAN"
+    password: "Login@111"
+    jcoPeakLimit: "10"
+    jcoPoolCapacity: "3"
+
+  formal:
+    host: "10.219.240.51"
+    system: "00"
+    clientName: "011"
+    language: "en"
+    userId: "xix6cng"
+    password: "Segpsg2025*"
+    jcoPeakLimit: "10"
+    jcoPoolCapacity: "3"

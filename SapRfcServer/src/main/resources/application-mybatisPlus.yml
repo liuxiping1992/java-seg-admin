@@ -1,0 +1,45 @@
+
+#mybatis-plus静态XML文件配置
+mybatis-plus:
+  mapper-locations: classpath*:mapper/*.xml  #扫描所有mybatis的xml文件
+  configuration:
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+
+
+
+spring:
+  #数据源配置
+  datasource:
+    dynamic:
+      primary: master #设置默认的数据源或者数据源组,默认值即为master
+      strict: true    #严格匹配数据源,默认false. true未匹配到指定数据源时抛异常,false使用默认数据源
+      datasource:
+        master:
+          driver-class-name: com.microsoft.sqlserver.jdbc.SQLServerDriver
+          url: jdbc:sqlserver://readheat:1433;SelectMethod=cursor;DatabaseName=SEGProduction
+          username: sa
+          password: HAOxue008
+        sapRfcServer:
+          driver-class-name: com.microsoft.sqlserver.jdbc.SQLServerDriver
+          url: jdbc:sqlserver://readheat:1433;SelectMethod=cursor;DatabaseName=SEGProduction
+          username: sa
+          password: HAOxue008
+
+  #指定redis信息
+  redis:
+    host: readheat
+    port: 6379
+    password:
+    jedis:
+      pool:
+        max-active: 8
+        max-wait: 5s
+        max-idle: 500
+        min-idle: 0
+    lettuce:
+      shutdown-timeout: 0ms
+
+#token过期时间设置
+token:
+  expire:
+    seconds: 43200
