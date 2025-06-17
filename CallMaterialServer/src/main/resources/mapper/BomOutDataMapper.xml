@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.seg.callMaterial.mapper.BomOutDataMapper">
+
+    <!-- 通用查询映射结果 -->
+    <resultMap id="BaseResultMap" type="com.seg.callMaterial.entity.BomOutDataDO">
+        <result column="material" property="material" />
+        <result column="plant" property="plant" />
+        <result column="quantity" property="quantity" />
+        <result column="units" property="units" />
+        <result column="component" property="component" />
+    </resultMap>
+
+    <!-- 通用查询结果列 -->
+    <sql id="Base_Column_List">
+        material, plant, quantity, units, component
+    </sql>
+
+</mapper>

@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<included>
+
+
+    <springProperty scope="context" name="sapRFC_log_level" source="sap-file.sapRFC_log_level"/>
+
+    <!-- 输出到文件中 -->
+    <appender name="SAP_RFC_INFO_FILE" class="ch.qos.logback.core.rolling.RollingFileAppender">
+        <filter class="ch.qos.logback.classic.filter.LevelFilter">
+            <level>INFO</level>
+            <onMatch>ACCEPT</onMatch>
+            <onMismatch>DENY</onMismatch>
+        </filter>
+        <File>${logPath}/sapRFC/log_info.log</File>
+        <rollingPolicy class="ch.qos.logback.core.rolling.SizeAndTimeBasedRollingPolicy">
+            <FileNamePattern>${logPath}/sapRFC/info/%d{yyyy-MM-dd}/log-info-%i.gz</FileNamePattern>
+            <maxFileSize>${log.max.file.size}</maxFileSize>
+            <maxHistory>${log.max.history}</maxHistory>
+            <totalSizeCap>${log.total.size}</totalSizeCap>
+        </rollingPolicy>
+        <encoder>
+            <charset>UTF-8</charset>
+            <pattern>${FILE_LOG_PATTERN}</pattern>
+        </encoder>
+    </appender>
+    <appender name="SAP_RFC_WARN_FILE" class="ch.qos.logback.core.rolling.RollingFileAppender">
+        <filter class="ch.qos.logback.classic.filter.LevelFilter">
+            <level>WARN</level>
+            <onMatch>ACCEPT</onMatch>
+            <onMismatch>DENY</onMismatch>
+        </filter>
+        <File>${logPath}/sapRFC/log_warn.log</File>
+        <rollingPolicy class="ch.qos.logback.core.rolling.SizeAndTimeBasedRollingPolicy">
+            <FileNamePattern>${logPath}/sapRFC/warn/%d{yyyy-MM-dd}/log-warn-%i.gz</FileNamePattern>
+            <maxFileSize>${log.max.file.size}</maxFileSize>
+            <maxHistory>${log.max.history}</maxHistory>
+            <totalSizeCap>${log.total.size}</totalSizeCap>
+        </rollingPolicy>
+        <encoder>
+            <charset>UTF-8</charset>
+            <pattern>${FILE_LOG_PATTERN}</pattern>
+        </encoder>
+    </appender>
+    <appender name="SAP_RFC_ERROR_FILE" class="ch.qos.logback.core.rolling.RollingFileAppender">
+        <filter class="ch.qos.logback.classic.filter.LevelFilter">
+            <level>ERROR</level>
+            <onMatch>ACCEPT</onMatch>
+            <onMismatch>DENY</onMismatch>
+        </filter>
+        <File>${logPath}/sapRFC/log_error.log</File>
+        <rollingPolicy class="ch.qos.logback.core.rolling.SizeAndTimeBasedRollingPolicy">
+            <FileNamePattern>${logPath}/sapRFC/error/%d{yyyy-MM-dd}/log-error-%i.gz</FileNamePattern>
+            <maxFileSize>${log.max.file.size}</maxFileSize>
+            <maxHistory>${log.max.history}</maxHistory>
+            <totalSizeCap>${log.total.size}</totalSizeCap>
+        </rollingPolicy>
+        <encoder>
+            <charset>UTF-8</charset>
+            <pattern>${FILE_LOG_PATTERN}</pattern>
+        </encoder>
+    </appender>
+
+    <!--  日志级别  TRACE < DEBUG < INFO < WARN < ERROR < FATAL -->
+    <Logger name="SAP_RFC_LOGGER" level="${sapRFC_log_level}" additivity="false">
+        <appender-ref ref="SAP_RFC_INFO_FILE" />
+        <appender-ref ref="SAP_RFC_WARN_FILE" />
+        <appender-ref ref="SAP_RFC_ERROR_FILE" />
+    </Logger>
+
+
+
+
+</included>

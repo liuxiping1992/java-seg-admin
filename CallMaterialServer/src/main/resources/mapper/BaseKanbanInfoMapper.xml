@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.seg.callMaterial.mapper.BaseKanbanInfoMapper">
+
+    <!-- 通用查询映射结果 -->
+    <resultMap id="BaseResultMap" type="com.seg.callMaterial.entity.BaseKanbanInfoDO">
+        <result column="kanbanCode" property="kanbanCode" />
+        <result column="component" property="component" />
+        <result column="plant" property="plant" />
+        <result column="pvbCode" property="pvbCode" />
+        <result column="quantity" property="quantity" />
+        <result column="units" property="units" />
+    </resultMap>
+
+    <!-- 通用查询结果列 -->
+    <sql id="Base_Column_List">
+        kanbanCode, component, plant, pvbCode, quantity, units
+    </sql>
+
+</mapper>

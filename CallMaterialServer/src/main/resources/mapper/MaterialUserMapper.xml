@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.seg.callMaterial.mapper.MaterialUserMapper">
+
+    <!-- 通用查询映射结果 -->
+    <resultMap id="BaseResultMap" type="com.seg.callMaterial.entity.MaterialUserDO">
+        <result column="id" property="id" />
+        <result column="userName" property="userName" />
+        <result column="userId" property="userId" />
+        <result column="userFullName" property="userFullName" />
+        <result column="email" property="email" />
+        <result column="phoneNumber" property="phoneNumber" />
+        <result column="address" property="address" />
+        <result column="type" property="type" />
+        <result column="status" property="status" />
+        <result column="createTime" property="createTime" />
+        <result column="updateTime" property="updateTime" />
+        <result column="password" property="password" />
+        <result column="deptCode" property="deptCode" />
+        <result column="deptName" property="deptName" />
+        <result column="costCenter" property="costCenter" />
+        <result column="zjhm" property="zjhm" />
+        <result column="leibie" property="leibie" />
+        <result column="joinDate" property="joinDate" />
+    </resultMap>
+
+    <!-- 通用查询结果列 -->
+    <sql id="Base_Column_List">
+        id, userName, userId, userFullName, email, phoneNumber, address, type, status, createTime, updateTime, password, deptCode, deptName, costCenter, zjhm, leibie, joinDate
+    </sql>
+
+</mapper>

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.seg.callMaterial.mapper.LineMaterialStatusMapper">
+
+    <!-- 通用查询映射结果 -->
+    <resultMap id="BaseResultMap" type="com.seg.callMaterial.entity.LineMaterialStatusDO">
+        <result column="lineCode" property="lineCode"/>
+        <result column="status" property="status"/>
+        <result column="material" property="material"/>
+        <result column="dataJsonID" property="dataJsonID"/>
+        <result column="startProduceTime" property="startProduceTime"/>
+        <result column="stopCalculateTime" property="stopCalculateTime"/>
+        <result column="quantity" property="quantity"/>
+        <result column="version" property="version"/>
+        <result column="createTime" property="createTime"/>
+        <result column="updateTime" property="updateTime"/>
+    </resultMap>
+
+    <!-- 通用查询结果列 -->
+    <sql id="Base_Column_List">
+        lineCode
+        , status, material, dataJsonID, startProduceTime, stopCalculateTime, quantity, version, createTime, updateTime
+    </sql>
+
+</mapper>

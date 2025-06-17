@@ -1,0 +1,65 @@
+package ${package.Service};
+
+import com.baomidou.mybatisplus.core.metadata.IPage;
+import ${package.Entity}.${entity}DO;
+import ${superServiceClassPackage};
+import ${voObject};
+import ${dtoObject};
+import ${searchdtoObject};
+import ${IPageNumDTOObject};
+
+import org.springframework.web.multipart.MultipartFile;
+import javax.servlet.http.HttpServletResponse;
+import java.io.IOException;
+import java.util.*;
+
+/**
+ * <p>
+ * $!{table.comment} 服务类
+ * </p>
+ *
+ * @author ${author}
+ * @since ${date}
+ */
+#if(${kotlin})
+interface ${table.serviceName} : ${superServiceClass}<${entity}DO>
+#else
+public interface ${table.serviceName} extends ${superServiceClass}<${entity}DO> {
+
+    /**
+     * 查询一个
+     */
+    ${entity}VO findOne(${entity}SearchDTO ${entityLower}SearchDTO);
+
+    /**
+     * 查询清单
+     */
+    List<${entity}VO> findList(${entity}SearchDTO ${entityLower}SearchDTO);
+
+    /**
+     * 查询分页
+     */
+    IPage<${entity}VO> findPage(IPageNumDTO iPageNumDTO, ${entity}SearchDTO ${entityLower}SearchDTO);
+
+    /**
+     * 批量新增或者更新
+     */
+    boolean saveOrUpdateList(List<${entity}DTO> ${entityLower}DTOList);
+
+    /**
+    * 根据ids，删除
+    */
+    boolean deleteByID(List<String> ids);
+
+    /**
+    * Excel导入,mode:insert(新增),covering(覆盖)
+    */
+    boolean importExcel(MultipartFile file, String mode) throws IOException;
+
+    /**
+    * Excel导出
+    */
+    void exportExcel(HttpServletResponse response) throws Exception;
+
+}
+#end

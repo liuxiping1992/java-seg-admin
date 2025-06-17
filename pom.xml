@@ -36,6 +36,8 @@
     <!-- 模块 -->
     <modules>
         <module>result-api</module>
+        <module>call-material-api</module>
+        <module>callMaterialServer</module>
     </modules>
 
 
@@ -67,6 +69,8 @@
         <guava.version>30.0-jre</guava.version>
         <!-- 私有依赖版本管理 -->
         <result-api.version>1.2.0-RELEASE</result-api.version>
+        <sap-rfc-api.version>1.0.1-RELEASE</sap-rfc-api.version>
+        <call-material-api.version>1.1.2-RELEASE</call-material-api.version>
     </properties>
 
 

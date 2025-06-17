@@ -1,0 +1,2 @@
+import ${entityLower} from './${entityLower}.vue'
+export default ${entityLower}

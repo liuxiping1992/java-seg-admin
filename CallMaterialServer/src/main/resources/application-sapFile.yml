@@ -1,0 +1,18 @@
+
+#sap文件的处理配置
+sap-file:
+  #sapRfcServer 的ApiKey
+  sapRfcServer:
+    apiKey: 8!D(8lNppV142!wPt7OD1a$s4!qyPfCU&puY
+
+  #sap数据复制到本系统
+  enableCopySAP: false
+  #复制的执行时间
+  cronCopySAP: 0 50 6 * * ?
+  #呼叫SAP
+  enableCallSAP: false
+  #呼叫SAP的执行时间
+  cronCallSAP: 0 0/5 * * * ?
+  #sap操作，日志输出等级
+  sapRFC_log_level: DEBUG
+

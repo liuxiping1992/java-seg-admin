@@ -1,0 +1,41 @@
+# 服务端口
+server:
+  port: 8061
+
+# Eureka 配置
+eureka:
+  client:
+    register-with-eureka: true                          # 注册到 Eureka
+    fetch-registry: true                                # 从 Eureka 获取服务
+    serviceUrl:
+      defaultZone: http://true:123@readheat:7001/eureka # Eureka 地址
+
+# Feign 配置
+feign:
+  client:
+    config:
+      default:
+        connectTimeout: 30000  # 30秒 连接超时
+        readTimeout: 30000     # 30秒 读超时
+
+spring:
+  # 应用名称
+  application:
+    name: callMaterialServer-DEV
+  # 配置文件
+  profiles:
+    active: [ mybatisPlus,sapFile,calculation ]
+  # 上传文件大小限制
+  servlet:
+    multipart:
+      max-file-size: 100MB                              # 单个文件最大大小
+      max-request-size: 500MB                           # 请求最大大小
+  # 时间格式化
+  jackson:
+    date-format: yyyy-MM-dd HH:mm:ss                    # 日期格式
+    joda-date-time-format: yyyy-MM-dd HH:mm:ss          # 时间格式
+    time-zone: GMT+8                                    # 时区
+
+# 日志配置
+logging:
+  config: classpath:log/logback.xml

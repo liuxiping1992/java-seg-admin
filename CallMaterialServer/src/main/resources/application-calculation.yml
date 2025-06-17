@@ -1,0 +1,27 @@
+
+#产线代码读取产量的节点数据
+calculation:
+
+  plantCode: 2571
+
+  # 计算产量和消耗的使能
+  enableCalculateQuantity: true
+  # 执行时间
+  cronCalculateQuantity: 0 0/5 * * * ?
+
+  lineStationDTOList:
+    -
+      lineCode: FAG4
+      line: fag4
+      station: st1020
+      statIdx: 10201
+    -
+      lineCode: REG1
+      line: reg1
+      station: st1090
+      statIdx: 10902
+    -
+      lineCode: PVS2
+      line: pvs2
+      station: st1030
+      statIdx: 10301

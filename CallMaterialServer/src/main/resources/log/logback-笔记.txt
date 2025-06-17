@@ -1,0 +1,343 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 日志级别从低到高分为TRACE < DEBUG < INFO < WARN < ERROR < FATAL，比如: 如果设置为WARN，则低于WARN的信息都不会输出 -->
+<!-- scan:当此属性设置为true时，配置文档如果发生改变，将会被重新加载，默认值为true -->
+<!-- scanPeriod:设置监测配置文档是否有修改的时间间隔，如果没有给出时间单位，默认单位是毫秒。当scan为true时，此属性生效。默认的时间间隔为1分钟。 -->
+<!-- debug:当此属性设置为true时，将打印出logback内部日志信息，实时查看logback运行状态。默认值为false。 -->
+<configuration scan="true" scanPeriod="60 seconds" debug="false">
+    <springProperty scope="context" name="app_name" source="spring.application.name"/>
+    <!--<include resource="org/springframework/boot/logging/logback/base.xml" />-->
+
+    <!--
+    import lombok.extern.log4j.Log4j2;
+    @Log4j2
+    这里底层会判断日志等级，决定是否执行
+    // 我们只是换成了 Log4j2 API，真正的日志记录还是走的 Logback 框架。没错，这就是 SLF4J 适配的一个好处。
+    log.debug("test{}",() ->{return "sdf";});
+
+    -->
+
+    <contextName>logback</contextName>
+    <!-- name的值是变量的名称，value的值时变量定义的值。通过定义的值会被插入到logger上下文中。定义变量后，可以使“${}”来使用变量。 -->
+    <property name="logPath" value="logs/${app_name}"/>
+    <property name="log.max.file.size" value="30MB"/>
+    <property name="log.max.history" value="60"/>
+    <property name="log.total.size" value="1GB"/>
+
+
+    <!--  定义了三个转换规则
+    - `clr`：使用颜色将文本着色，以增强日志的可读性。
+    - `wex`：在日志消息中输出包含空格的错误栈信息，这可以帮助开发者更好地了解异常的详细信息。
+    - `wEx`：与 `wex` 类似，但输出的错误栈信息更加详细。 -->
+    <conversionRule conversionWord="clr" converterClass="org.springframework.boot.logging.logback.ColorConverter"/>
+    <conversionRule conversionWord="wex"
+                    converterClass="org.springframework.boot.logging.logback.WhitespaceThrowableProxyConverter"/>
+    <conversionRule conversionWord="wEx"
+                    converterClass="org.springframework.boot.logging.logback.ExtendedWhitespaceThrowableProxyConverter"/>
+
+    <!--控制台日志格式-->
+    <property name="CONSOLE_LOG_PATTERN"
+              value="${CONSOLE_LOG_PATTERN:-%clr(%d{${LOG_DATEFORMAT_PATTERN:-yyyy-MM-dd HH:mm:ss.SSS}}){faint} %clr(${LOG_LEVEL_PATTERN:-%5p}) [%X{REQUEST_ID}] %clr(${PID:- }){magenta} %clr(---){faint} %clr([%15.15t]){faint} %clr(%-40.40logger{39}){cyan} %clr(:){faint} %m%n${LOG_EXCEPTION_CONVERSION_WORD:-%wEx}}"/>
+    <!--文件日志格式-->
+    <property name="FILE_LOG_PATTERN"
+              value="${FILE_LOG_PATTERN:-%d{${LOG_DATEFORMAT_PATTERN:-yyyy-MM-dd HH:mm:ss.SSS}} ${LOG_LEVEL_PATTERN:-%5p} [%X{REQUEST_ID}] ${PID:- } --- [%t] %-40.40logger{39} : %m%n${LOG_EXCEPTION_CONVERSION_WORD:-%wEx}}"/>
+
+
+
+    <!-- 日志输出的格式-->
+    <!--   <property name="PATTERN" value="%d{yyyy-MM-dd HH:mm:ss.SSS} [%t-%L] %-5level %logger{36} %L %M - %msg%xEx%n"/>-->
+    <contextName>logback</contextName>
+
+
+<!-- appender 写日志的组件。
+	appender.name指定appender名称
+	appender.class指定appender的全限定名。
+		1.ConsoleAppender: 把日志添加到控制台
+			ch.qos.logback.core.ConsoleAppender
+		2.FileAppender: 把日志添加到文件
+			ch.qos.logback.core.FileAppender
+		3.RollingFileAppender: 滚动记录文件，先将日志记录到指定文件，当符合某个条件时，将日志记录到其他文件。有以下子节点：
+
+	file: 文件名标签
+        被写入的文件名，可以是相对目录，也可以是绝对目录，如果上级目录不存在会自动创建，没有默认值。
+        eg:<file>${xmlfile}/tcpLink.log</file>
+
+    append：结尾添加标签
+        如果是 true，日志被追加到文件结尾，如果是 false，清空现存文件，默认是true。
+
+    prudent：日志安全写入标签
+        如果是 true，日志会被安全的写入文件，即使其他的FileAppender也在向此文件做写入操作，效率低，默认是 false。
+
+    encoder 对日志进行格式化
+        pattern： 转义字符说明见网页 https://www.iteye.com/blog/aub-1103685
+        格式化输出：%d表示日期，%thread表示线程名，%-5level：级别从左显示5个字符宽度%msg：日志消息，%n是换行符
+
+    rollingPolicy: 历史滚动重命名标签
+        当发生滚动时，决定 RollingFileAppender 的行为，涉及文件移动和重命名。
+            1.SizeAndTimeBasedRollingPolicy: 它根据大小和时间来制定滚动策略，既负责滚动也负责出发滚动
+                ch.qos.logback.core.rolling.SizeAndTimeBasedRollingPolicy
+
+                <fileNamePattern>	rollingPolicy 必要节点，包含文件名及“%d”转换符， “%d”可以包含一个
+                <maxFileSize>		这是活动文件的大小，默认值是10MB。
+                <maxHistory>		可选节点，控制保留的归档文件的最大数量，超出数量就删除旧文件。
+                                        假设设置每个月滚动，且 <maxHistory>是6，则只保存最近6个月的文件，删除之前的旧文件。
+                                        注意，删除旧文件是，那些为了归档而创建的目录也会被删除。
+-->
+
+    <!--输出到控制台 ConsoleAppender-->
+    <appender name="consoleLog" class="ch.qos.logback.core.ConsoleAppender">
+        <!--展示格式 layout-->
+        <layout class="ch.qos.logback.classic.PatternLayout">
+            <pattern>${CONSOLE_LOG_PATTERN}</pattern>
+        </layout>
+    </appender>
+
+    <!--正常的info日志文件，输出到文件中-->
+    <appender name="INFO_FILE" class="ch.qos.logback.core.rolling.RollingFileAppender">
+        <!--如果只是想要 Info 级别的日志，只是过滤 info 还是会输出 Error 日志，因为 Error 的级别高，
+        所以我们使用下面的策略，可以避免输出 Error 的日志,级别的其它高于DEBUG的-->
+        <filter class="ch.qos.logback.classic.filter.LevelFilter">
+            <!--过滤 info-->
+            <level>INFO</level>
+            <!--匹配到就运行-->
+            <onMatch>ACCEPT</onMatch>
+            <!--没有匹配到就禁止-->
+            <onMismatch>DENY</onMismatch>
+        </filter>
+
+        <!--日志名称，如果没有File 属性，那么只会使用FileNamePattern的文件路径规则
+        如果同时有<File>和<FileNamePattern>，那么当天日志是<File>，明天会自动把今天
+        的日志改名为今天的日期。即，<File> 的日志都是当天的。-->
+        <File>${logPath}/log_info.log</File>
+
+        <!--滚动策略，按照时间滚动 TimeBasedRollingPolicy-->
+        <rollingPolicy class="ch.qos.logback.core.rolling.SizeAndTimeBasedRollingPolicy">
+            <!--文件路径,定义了日志的切分方式——把每一天的日志归档到一个文件中,
+            以防止日志填满整个磁盘空间-->
+            <FileNamePattern>${logPath}/info/%d{yyyy-MM-dd}/log-info-%i.gz</FileNamePattern>
+            <!--每个日志文件最大100MB，超过就重新生成-->
+            <maxFileSize>${log.max.file.size}</maxFileSize>
+            <!--只保留最近60天的日志-->
+            <maxHistory>${log.max.history}</maxHistory>
+            <!--日志整体最大
+            可选的totalSizeCap属性控制所有归档文件的总大小。当超过总大小上限时，将异步删除最旧的存档。
+            totalSizeCap属性也需要设置maxHistory属性。此外，“最大历史”限制总是首先应用，“总大小上限”限制其次应用。
+            -->
+            <totalSizeCap>${log.total.size}</totalSizeCap>
+        </rollingPolicy>
+        <!--日志输出编码格式化-->
+        <encoder>
+            <charset>UTF-8</charset>
+            <pattern>${FILE_LOG_PATTERN}</pattern>
+        </encoder>
+    </appender>
+
+    <!--正常的warn日志文件，输出到文件中-->
+    <appender name="WARN_FILE" class="ch.qos.logback.core.rolling.RollingFileAppender">
+        <!--如果只是想要 Info 级别的日志，只是过滤 info 还是会输出 Error 日志，因为 Error 的级别高，
+        所以我们使用下面的策略，可以避免输出 Error 的日志,级别的其它高于DEBUG的-->
+        <filter class="ch.qos.logback.classic.filter.LevelFilter">
+            <!--过滤 warn-->
+            <level>WARN</level>
+            <!--匹配到就运行-->
+            <onMatch>ACCEPT</onMatch>
+            <!--没有匹配到就禁止-->
+            <onMismatch>DENY</onMismatch>
+        </filter>
+        <File>${logPath}/log_warn.log</File>
+        <!--滚动策略，按照时间滚动 TimeBasedRollingPolicy-->
+        <rollingPolicy class="ch.qos.logback.core.rolling.SizeAndTimeBasedRollingPolicy">
+            <!--文件路径,定义了日志的切分方式——把每一天的日志归档到一个文件中,
+            以防止日志填满整个磁盘空间-->
+            <FileNamePattern>${logPath}/warn/%d{yyyy-MM-dd}/log-warn-%i.gz</FileNamePattern>
+            <!--每个日志文件最大100MB，超过就重新生成-->
+            <maxFileSize>${log.max.file.size}</maxFileSize>
+            <!--只保留最近60天的日志-->
+            <maxHistory>${log.max.history}</maxHistory>
+            <!--日志整体最大
+                可选的totalSizeCap属性控制所有归档文件的总大小。当超过总大小上限时，将异步删除最旧的存档。
+                totalSizeCap属性也需要设置maxHistory属性。此外，“最大历史”限制总是首先应用，“总大小上限”限制其次应用。
+               -->
+            <totalSizeCap>${log.total.size}</totalSizeCap>
+        </rollingPolicy>
+        <!--日志输出编码格式化-->
+        <encoder>
+            <charset>UTF-8</charset>
+            <pattern>${FILE_LOG_PATTERN}</pattern>
+        </encoder>
+    </appender>
+
+    <!--正常的error日志文件，输出到文件中-->
+    <appender name="ERROR_FILE" class="ch.qos.logback.core.rolling.RollingFileAppender">
+        <!--如果只是想要 Info 级别的日志，只是过滤 info 还是会输出 Error 日志，因为 Error 的级别高，
+        所以我们使用下面的策略，可以避免输出 Error 的日志,级别的其它高于DEBUG的-->
+        <filter class="ch.qos.logback.classic.filter.LevelFilter">
+            <!--过滤 error-->
+            <level>ERROR</level>
+            <!--匹配到就运行-->
+            <onMatch>ACCEPT</onMatch>
+            <!--没有匹配到就禁止-->
+            <onMismatch>DENY</onMismatch>
+        </filter>
+        <File>${logPath}/log_error.log</File>
+        <!--滚动策略，按照时间滚动 TimeBasedRollingPolicy-->
+        <rollingPolicy class="ch.qos.logback.core.rolling.SizeAndTimeBasedRollingPolicy">
+            <!--文件路径,定义了日志的切分方式——把每一天的日志归档到一个文件中,
+            以防止日志填满整个磁盘空间-->
+            <FileNamePattern>${logPath}/error/%d{yyyy-MM-dd}/log-error-%i.gz</FileNamePattern>
+            <!--每个日志文件最大100MB，超过就重新生成-->
+            <maxFileSize>${log.max.file.size}</maxFileSize>
+            <!--只保留最近60天的日志-->
+            <maxHistory>${log.max.history}</maxHistory>
+            <!--日志整体最大
+               可选的totalSizeCap属性控制所有归档文件的总大小。当超过总大小上限时，将异步删除最旧的存档。
+           totalSizeCap属性也需要设置maxHistory属性。此外，“最大历史”限制总是首先应用，“总大小上限”限制其次应用。
+           -->
+            <totalSizeCap>${log.total.size}</totalSizeCap>
+        </rollingPolicy>
+        <!--日志输出编码格式化-->
+        <encoder>
+            <charset>UTF-8</charset>
+            <pattern>${FILE_LOG_PATTERN}</pattern>
+        </encoder>
+    </appender>
+
+    <!--开启异步日志记录 异步输出，异步的log片段必须在同步段后面，否则不起作用 -->
+    <appender name="INFO_FILE_ASYNC" class="ch.qos.logback.classic.AsyncAppender">
+        <!-- 不丢失日志.默认的：如果队列的80%已满,则会丢弃TRACT、DEBUG、INFO级别的日志,
+        当队列少于discardingThreshold设置的数量就会丢失 <= info 的日志  -->
+        <discardingThreshold>0</discardingThreshold>
+        <!-- 更改默认的队列的深度,该值会影响性能.默认值为256 -->
+        <queueSize>1024</queueSize>
+        <!-- 不设置neverBolck的话调用的是put方法是阻塞的，设置为true后调用offer方法是不阻塞的-->
+        <neverBlock>true</neverBlock>
+        <appender-ref ref="INFO_FILE"/>
+    </appender>
+
+    <!--开启异步日志记录 异步输出，异步的log片段必须在同步段后面，否则不起作用 -->
+    <appender name="WARN_FILE_ASYNC" class="ch.qos.logback.classic.AsyncAppender">
+        <discardingThreshold>0</discardingThreshold>
+        <queueSize>1024</queueSize>
+        <neverBlock>true</neverBlock>
+        <appender-ref ref="WARN_FILE"/>
+    </appender>
+
+    <!--开启异步日志记录 异步输出，异步的log片段必须在同步段后面，否则不起作用 -->
+    <appender name="ERROR_FILE_ASYNC" class="ch.qos.logback.classic.AsyncAppender">
+        <discardingThreshold>0</discardingThreshold>
+        <queueSize>1024</queueSize>
+        <neverBlock>true</neverBlock>
+        <appender-ref ref="ERROR_FILE"/>
+    </appender>
+
+
+
+
+
+    <!-- MQTT_POOL 日志文件，输出到文件中-->
+    <appender name="MQTT_POOL_FILE" class="ch.qos.logback.core.rolling.RollingFileAppender">
+        <File>${logPath}/mqtt/POOL/mqtt_pool.log</File>
+        <rollingPolicy class="ch.qos.logback.core.rolling.SizeAndTimeBasedRollingPolicy">
+            <FileNamePattern>${logPath}/mqtt/POOL/%d{yyyy-MM-dd}/mqtt_pool-%i.gz</FileNamePattern>
+            <maxFileSize>${log.max.file.size}</maxFileSize>
+            <maxHistory>${log.max.history}</maxHistory>
+            <totalSizeCap>${log.total.size}</totalSizeCap>
+        </rollingPolicy>
+        <encoder>
+            <charset>UTF-8</charset>
+            <pattern>${FILE_LOG_PATTERN}</pattern>
+        </encoder>
+    </appender>
+
+    <!-- MQTT_CLIENT 日志文件，输出到文件中-->
+    <appender name="MQTT_CLIENT_FILE" class="ch.qos.logback.core.rolling.RollingFileAppender">
+        <File>${logPath}/mqtt/CLIENT/mqtt_client.log</File>
+        <rollingPolicy class="ch.qos.logback.core.rolling.SizeAndTimeBasedRollingPolicy">
+            <FileNamePattern>${logPath}/mqtt/CLIENT/%d{yyyy-MM-dd}/mqtt_client-%i.gz</FileNamePattern>
+            <maxFileSize>${log.max.file.size}</maxFileSize>
+            <maxHistory>${log.max.history}</maxHistory>
+            <totalSizeCap>${log.total.size}</totalSizeCap>
+        </rollingPolicy>
+        <encoder>
+            <charset>UTF-8</charset>
+            <pattern>${FILE_LOG_PATTERN}</pattern>
+        </encoder>
+    </appender>
+
+
+    <appender name="MQTT_CLIENT_FILE1" class="ch.qos.logback.core.rolling.RollingFileAppender">
+        <File>${logPath}/mqtt/CLIENT1/mqtt_client.log</File>
+        <rollingPolicy class="ch.qos.logback.core.rolling.SizeAndTimeBasedRollingPolicy">
+            <FileNamePattern>${logPath}/mqtt/CLIENT1/%d{yyyy-MM-dd}/mqtt_client-%i.gz</FileNamePattern>
+            <maxFileSize>${log.max.file.size}</maxFileSize>
+            <maxHistory>${log.max.history}</maxHistory>
+            <totalSizeCap>${log.total.size}</totalSizeCap>
+        </rollingPolicy>
+        <encoder>
+            <charset>UTF-8</charset>
+            <pattern>${FILE_LOG_PATTERN}</pattern>
+        </encoder>
+    </appender>
+    <appender name="MQTT_CLIENT_FILE2" class="ch.qos.logback.core.rolling.RollingFileAppender">
+        <File>${logPath}/mqtt/CLIENT2/mqtt_client.log</File>
+        <rollingPolicy class="ch.qos.logback.core.rolling.SizeAndTimeBasedRollingPolicy">
+            <FileNamePattern>${logPath}/mqtt/CLIENT2/%d{yyyy-MM-dd}/mqtt_client-%i.gz</FileNamePattern>
+            <maxFileSize>${log.max.file.size}</maxFileSize>
+            <maxHistory>${log.max.history}</maxHistory>
+            <totalSizeCap>${log.total.size}</totalSizeCap>
+        </rollingPolicy>
+        <encoder>
+            <charset>UTF-8</charset>
+            <pattern>${FILE_LOG_PATTERN}</pattern>
+        </encoder>
+    </appender>
+    <appender name="MQTT_CLIENT_FILE3" class="ch.qos.logback.core.rolling.RollingFileAppender">
+        <File>${logPath}/mqtt/CLIENT3/mqtt_client.log</File>
+        <rollingPolicy class="ch.qos.logback.core.rolling.SizeAndTimeBasedRollingPolicy">
+            <FileNamePattern>${logPath}/mqtt/CLIENT3/%d{yyyy-MM-dd}/mqtt_client-%i.gz</FileNamePattern>
+            <maxFileSize>${log.max.file.size}</maxFileSize>
+            <maxHistory>${log.max.history}</maxHistory>
+            <totalSizeCap>${log.total.size}</totalSizeCap>
+        </rollingPolicy>
+        <encoder>
+            <charset>UTF-8</charset>
+            <pattern>${FILE_LOG_PATTERN}</pattern>
+        </encoder>
+    </appender>
+
+
+    <!--指定最基础的日志输出级别  INFO DEBUG-->
+    <root level="INFO">
+        <!--appender将会添加到这个loger-->
+        <appender-ref ref="consoleLog"/>
+        <appender-ref ref="INFO_FILE"/>
+        <appender-ref ref="WARN_FILE"/>
+        <appender-ref ref="ERROR_FILE"/>
+    </root>
+
+    <!--  定义指定package的日志级别  TRACE < DEBUG < INFO < WARN < ERROR < FATAL -->
+    <logger name="org.springframework" level="ERROR"/>
+
+    <!-- 自定义 mqttLogger
+        additivity：指定此 logger 的日志消息是否会传播到父级
+        appender-ref：日志消息将被记录到
+        -->
+    <!-- MQTT_POOL 日志-->
+    <logger name="MQTT_POOL_LOGGER" additivity="true" level="DEBUG" >
+        <appender-ref ref="MQTT_POOL_FILE" />
+    </logger>
+    <!-- MQTT_CLIENT 日志-->
+    <logger name="MQTT_CLIENT_LOGGER" additivity="true" level="DEBUG" >
+        <appender-ref ref="MQTT_CLIENT_FILE" />
+    </logger>
+
+
+    <!-- MQTT_CLIENT 日志-->
+    <logger name="APPENDER_ALL" additivity="true" level="DEBUG" >
+        <appender-ref ref="MQTT_CLIENT_FILE1" />
+        <appender-ref ref="MQTT_CLIENT_FILE2" />
+        <appender-ref ref="MQTT_CLIENT_FILE3" />
+    </logger>
+
+
+
+</configuration>
