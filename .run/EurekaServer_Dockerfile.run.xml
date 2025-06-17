@@ -1,0 +1,13 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="EurekaServer\Dockerfile" type="docker-deploy" factoryName="dockerfile" server-name="Docker">
+    <deployment type="dockerfile">
+      <settings>
+        <option name="imageTag" value="baserun:0.0.0-RELEASE" />
+        <option name="containerName" value="eureka-server" />
+        <option name="commandLineOptions" value="--network spring-network --ip 172.20.10.4" />
+        <option name="sourceFilePath" value="EurekaServer/Dockerfile" />
+      </settings>
+    </deployment>
+    <method v="2" />
+  </configuration>
+</component>

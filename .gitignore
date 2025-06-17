@@ -6,13 +6,6 @@ target/
 out/
 build/
 
-# 打包文件 Package files
-*.jar
-*.war
-*.ear
-*.zip
-*.tar.gz
-*.rar
 
 # Maven相关 Maven related
 .mvn/
@@ -47,26 +40,15 @@ local.properties
 .code-workspace
 
 # 日志文件 Log files
-logs/
-*.log
-log/
-logging.path_IS_UNDEFINED/
+/logs/
 
-# Spring Boot配置文件 Spring Boot configuration files
-# 排除特定环境的配置文件，保留主配置文件 Exclude environment-specific configs, keep main configs
-application-*.yml
-application-*.properties
-!application.yml
-!application.properties
-!application-example.yml
-!application-example.properties
 
+# 编译器中排除的文件
+bash.exe.stackdump
+*.jcoDestination
 
 # 项目特定文件 Project specific files
-/docs/generated/    # 生成的文档 Generated docs
-.docs/generated/
-dist/              # 分发目录 Distribution directory
-node_modules/      # 前端依赖 Frontend dependencies
+.filter/
 
 
 
