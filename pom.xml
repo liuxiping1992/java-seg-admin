@@ -35,6 +35,7 @@
 
     <!-- 模块 -->
     <modules>
+        <module>result-api</module>
     </modules>
 
 
@@ -50,6 +51,7 @@
         <spring-boot.version>2.3.12.RELEASE</spring-boot.version>
         <spring-cloud.version>Hoxton.SR12</spring-cloud.version>
         <spring-cloud-alibaba.version>2.2.6.RELEASE</spring-cloud-alibaba.version>
+        <spring-statemachine.version>2.2.0.RELEASE</spring-statemachine.version>
         <!-- swagger版本 -->
         <swagger.version>2.8.0</swagger.version>
         <swagger-annotations.version>1.5.14</swagger-annotations.version>
@@ -64,6 +66,7 @@
         <forest-http-starter.version>1.5.14</forest-http-starter.version>
         <guava.version>30.0-jre</guava.version>
         <!-- 私有依赖版本管理 -->
+        <result-api.version>1.2.0-RELEASE</result-api.version>
     </properties>
 
 
@@ -88,6 +91,12 @@
                 <version>${spring-boot.version}</version>
                 <type>pom</type>
                 <scope>import</scope>
+            </dependency>
+            <!-- Spring State Machine -->
+            <dependency>
+                <groupId>org.springframework.statemachine</groupId>
+                <artifactId>spring-statemachine-core</artifactId>
+                <version>${spring-statemachine.version}</version>
             </dependency>
             <!-- Spring Cloud Alibaba BOM -->
             <dependency>
